@@ -1,0 +1,4 @@
+lora_adapters/**/*.safetensors filter=lfs diff=lfs merge=lfs -text
+lora_adapters/**/*.bin filter=lfs diff=lfs merge=lfs -text
+lora_adapters/**/*.jinja filter=lfs diff=lfs merge=lfs -text
+lora_adapters/**/*.json filter=lfs diff=lfs merge=lfs -text
