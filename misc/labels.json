@@ -1,0 +1,121 @@
+{
+  "task": "Financial customer service intent classification",
+  "n_labels": 11,
+  "system_prompt": "You are a financial customer service intent classifier. Based on the user input, output EXACTLY one of the following labels and nothing else: CARD_LOST, FRAUD_ALERT, BILL_DISPUTE, PAYMENT_ISSUE, ACCOUNT_ACCESS, BALANCE_INQUIRY, LOAN_INQUIRY, PRODUCT_INFO, ACCOUNT_CLOSURE, COMPLAINT_SERVICE, OTHERS.",
+  "labels": [
+    {
+      "id": 0,
+      "label": "CARD_LOST",
+      "name_zh": "卡片遺失",
+      "definition": "The customer reports a card as lost, misplaced or stolen and wants it frozen or replaced.",
+      "route_to": "Card Services",
+      "distinct_from": "FRAUD_ALERT (no unauthorised transaction mentioned yet)"
+    },
+    {
+      "id": 1,
+      "label": "FRAUD_ALERT",
+      "name_zh": "詐騙盜刷",
+      "definition": "Unauthorised transactions, phishing attempts or identity theft. The card is typically still in the customer's possession.",
+      "route_to": "Fraud Prevention",
+      "distinct_from": "CARD_LOST (the card is not missing)"
+    },
+    {
+      "id": 2,
+      "label": "BILL_DISPUTE",
+      "name_zh": "帳單爭議",
+      "definition": "The customer disputes the AMOUNT or validity of a charge they did make: wrong amount, duplicate charge, unexpected fee, refund not received.",
+      "route_to": "Billing Disputes",
+      "distinct_from": "BALANCE_INQUIRY (they assert the figure is wrong), PAYMENT_ISSUE (they are not questioning whether they owe it)"
+    },
+    {
+      "id": 3,
+      "label": "PAYMENT_ISSUE",
+      "name_zh": "繳款問題",
+      "definition": "Problems with MAKING or CHANGING a payment: failed or declined payment, payment not credited, changing the payment date or funding account, setting up autopay.",
+      "route_to": "Payment Operations",
+      "distinct_from": "BILL_DISPUTE (they accept the amount and are asking about the mechanics of paying it)"
+    },
+    {
+      "id": 4,
+      "label": "ACCOUNT_ACCESS",
+      "name_zh": "帳戶存取",
+      "definition": "The customer cannot get IN to their account, or wants to update account details: forgotten password or PIN, locked out, failed login, changed phone number or address, replacement of a damaged card, travel notice.",
+      "route_to": "Account Services",
+      "distinct_from": "ACCOUNT_CLOSURE (they want to keep the account), CARD_LOST (the card is not missing)"
+    },
+    {
+      "id": 5,
+      "label": "BALANCE_INQUIRY",
+      "name_zh": "餘額查詢",
+      "definition": "Read-only requests for information: balance, available credit, credit limit, recent transactions, statement copy, minimum payment, interest earned. No dispute and no problem reported.",
+      "route_to": "Customer Service (Tier 1)",
+      "distinct_from": "BILL_DISPUTE (no complaint about the figure)"
+    },
+    {
+      "id": 6,
+      "label": "LOAN_INQUIRY",
+      "name_zh": "貸款諮詢",
+      "definition": "Mortgage, personal, auto or business loan questions: rates, terms, eligibility, documents, maximum amount, early repayment.",
+      "route_to": "Lending Advisory",
+      "distinct_from": "PRODUCT_INFO (deposit accounts and cards rather than borrowing)"
+    },
+    {
+      "id": 7,
+      "label": "PRODUCT_INFO",
+      "name_zh": "產品資訊",
+      "definition": "Questions about what a product IS rather than a problem with it: card and account comparisons, annual fees, cashback and rewards, benefits, opening requirements, deposit rates.",
+      "route_to": "Product Advisory",
+      "distinct_from": "COMPLAINT_SERVICE (no complaint), BILL_DISPUTE (no charge is being disputed)"
+    },
+    {
+      "id": 8,
+      "label": "ACCOUNT_CLOSURE",
+      "name_zh": "帳戶註銷",
+      "definition": "The customer wants to close, cancel or terminate an account or card, or transfer the balance to another bank.",
+      "route_to": "Retention / Closure Desk",
+      "distinct_from": "ACCOUNT_ACCESS (they want to keep and regain access)"
+    },
+    {
+      "id": 9,
+      "label": "COMPLAINT_SERVICE",
+      "name_zh": "服務申訴",
+      "definition": "Dissatisfaction with the SERVICE itself: rude staff, long hold times, broken promises, repeated transfers, ignored tickets, branch refusal. Escalation or compensation is requested.",
+      "route_to": "Complaints Handling",
+      "distinct_from": "Every other label (if the message contains a specific card, billing, payment or access problem, route to THAT label instead; this label is only for complaints about the handling)"
+    },
+    {
+      "id": 10,
+      "label": "OTHERS",
+      "name_zh": "無關輸入",
+      "definition": "Anything unrelated to banking: weather, date and time, general knowledge, small talk, jokes, recipes, coding help, translation, arithmetic. Includes banking-adjacent questions that are not banking problems (branch opening hours, ATM locations).",
+      "route_to": "Fallback / reject with a polite redirect",
+      "distinct_from": "BALANCE_INQUIRY (banking figures), PRODUCT_INFO (banking products)"
+    }
+  ],
+  "boundary_rules": [
+    "Card missing -> CARD_LOST. Card present but charged -> FRAUD_ALERT.",
+    "Disputing whether an amount is correct -> BILL_DISPUTE. Asking how to pay or whether a payment cleared -> PAYMENT_ISSUE.",
+    "Merely reading a figure -> BALANCE_INQUIRY. Claiming the figure is wrong -> BILL_DISPUTE.",
+    "Cannot get into the account, or updating details -> ACCOUNT_ACCESS. Wants the account gone -> ACCOUNT_CLOSURE.",
+    "COMPLAINT_SERVICE applies only when no specific banking problem is named.",
+    "Non-banking content -> OTHERS, even if it is phrased as a question to the bank."
+  ],
+  "splits": {
+    "train": {
+      "core_per_label": 250,
+      "others": 250,
+      "total": 2750
+    },
+    "test": {
+      "core_per_label": 45,
+      "others": 50,
+      "total": 500
+    }
+  },
+  "language_mix": {
+    "english": 0.8,
+    "traditional_chinese": 0.2
+  },
+  "split_protocol": "train and test are generated from the SAME templates with disjoint samples and a shared deduplication set. This makes the test set an IN-DISTRIBUTION measure of separability, NOT a measure of real-world generalisation. Expect near-perfect scores from any reasonable classifier here; use real customer messages for a true evaluation.",
+  "seed": 20260214
+}

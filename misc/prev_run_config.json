@@ -1,0 +1,177 @@
+{
+  "notebook": "no_llama_eval.ipynb（只做合併 LoRA + Transformers 推論評估）",
+  "backend": "transformers + pytorch（不安裝 llama.cpp、不轉 GGUF、不做量化比較）",
+  "adapters": {
+    "2B": {
+      "adapter_dir": "/content/dsai4207_intent/outputs/qwen3.5-2b-lora",
+      "weights_mb": 64.2,
+      "base_repo": "Qwen/Qwen3.5-2B-Base",
+      "lora_config": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05
+      }
+    },
+    "4B": {
+      "adapter_dir": "/content/dsai4207_intent/outputs/qwen3.5-4b-lora",
+      "weights_mb": 123.9,
+      "base_repo": "Qwen/Qwen3.5-4B-Base",
+      "lora_config": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05
+      }
+    }
+  },
+  "merged_models": {
+    "2B": "/content/dsai4207_intent/outputs/qwen3.5-2b-merged",
+    "4B": "/content/dsai4207_intent/outputs/qwen3.5-4b-merged"
+  },
+  "base_baselines": [
+    "2B",
+    "4B"
+  ],
+  "nine_b_reference": true,
+  "eval_dataset": "/content/dsai4207_intent/data/EVAL_DATASET.jsonl",
+  "eval_limit": 0,
+  "eval_batch_size": 32,
+  "eval_dtype": "bfloat16",
+  "eval_max_new_tokens": 32,
+  "eval_thinking_max_new_tokens": 1024,
+  "eval_max_input_tokens": 1024,
+  "thinking_modes": [
+    "off",
+    "on"
+  ],
+  "include_diagnostic_runs": true,
+  "delete_merged_after_eval": false,
+  "training_note": "本 Notebook 不訓練；訓練設定請看 adapter 內的 training_summary.json",
+  "eval_jobs": [
+    {
+      "label": "ft-2B",
+      "group": "1) 微調後模型（chat，關閉思考）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-2b-merged",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "ft-2B-think",
+      "group": "2) 微調後模型（chat，開啟思考）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-2b-merged",
+      "prompt_mode": "chat",
+      "thinking": "on",
+      "chat_template_file": "",
+      "max_tokens": 1024
+    },
+    {
+      "label": "ft-4B",
+      "group": "1) 微調後模型（chat，關閉思考）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-4b-merged",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "ft-4B-think",
+      "group": "2) 微調後模型（chat，開啟思考）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-4b-merged",
+      "prompt_mode": "chat",
+      "thinking": "on",
+      "chat_template_file": "",
+      "max_tokens": 1024
+    },
+    {
+      "label": "official-2B",
+      "group": "5) 官方 2B/4B（未微調，關閉思考）",
+      "model": "Qwen/Qwen3.5-2B-Base",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "official-2B-think",
+      "group": "6) 官方 2B/4B（未微調，開啟思考）",
+      "model": "Qwen/Qwen3.5-2B-Base",
+      "prompt_mode": "chat",
+      "thinking": "on",
+      "chat_template_file": "",
+      "max_tokens": 1024
+    },
+    {
+      "label": "official-4B",
+      "group": "5) 官方 2B/4B（未微調，關閉思考）",
+      "model": "Qwen/Qwen3.5-4B-Base",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "official-4B-think",
+      "group": "6) 官方 2B/4B（未微調，開啟思考）",
+      "model": "Qwen/Qwen3.5-4B-Base",
+      "prompt_mode": "chat",
+      "thinking": "on",
+      "chat_template_file": "",
+      "max_tokens": 1024
+    },
+    {
+      "label": "official-9B",
+      "group": "7) 官方 9B（關閉思考）",
+      "model": "Qwen/Qwen3.5-9B",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "official-9B-think",
+      "group": "8) 官方 9B（開啟思考）",
+      "model": "Qwen/Qwen3.5-9B",
+      "prompt_mode": "chat",
+      "thinking": "on",
+      "chat_template_file": "",
+      "max_tokens": 1024
+    },
+    {
+      "label": "ft-2B-ctmpl",
+      "group": "9) 選用診斷（自訂 ChatML 模板 / raw 模式）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-2b-merged",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "/content/dsai4207_intent/chatml_no_think.jinja",
+      "max_tokens": 32
+    },
+    {
+      "label": "ft-2B-raw",
+      "group": "9) 選用診斷（自訂 ChatML 模板 / raw 模式）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-2b-merged",
+      "prompt_mode": "raw",
+      "thinking": "default",
+      "chat_template_file": "",
+      "max_tokens": 32
+    },
+    {
+      "label": "ft-4B-ctmpl",
+      "group": "9) 選用診斷（自訂 ChatML 模板 / raw 模式）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-4b-merged",
+      "prompt_mode": "chat",
+      "thinking": "off",
+      "chat_template_file": "/content/dsai4207_intent/chatml_no_think.jinja",
+      "max_tokens": 32
+    },
+    {
+      "label": "ft-4B-raw",
+      "group": "9) 選用診斷（自訂 ChatML 模板 / raw 模式）",
+      "model": "/content/dsai4207_intent/outputs/qwen3.5-4b-merged",
+      "prompt_mode": "raw",
+      "thinking": "default",
+      "chat_template_file": "",
+      "max_tokens": 32
+    }
+  ]
+}
