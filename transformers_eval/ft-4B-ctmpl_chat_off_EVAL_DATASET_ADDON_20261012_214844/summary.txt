@@ -1,0 +1,21 @@
+label: ft-4B-ctmpl
+model: /content/dsai4207_intent/outputs/qwen3.5-4b-merged
+model_class: Qwen3_5ForConditionalGeneration
+device: cuda:0 (bfloat16)
+prompt_mode: chat
+thinking: off
+dataset: /content/dsai4207_intent/data/EVAL_DATASET_ADDON.jsonl
+dataset_tag: EVAL_DATASET_ADDON
+total: 1050
+correct (repaired): 1047
+accuracy (repaired): 99.71%
+correct (strict, no repair): 1047
+accuracy (strict): 99.71%
+repaired by template fix: 0
+background (non-label): 0
+truncated: 0
+inference failures: 0
+latency mean/p50/p95 (ms): 29.2 / 29.1 / 31.6
+throughput (tok/s): 123.5
+peak VRAM (GB): 12.10
+runtime (s): 30.77

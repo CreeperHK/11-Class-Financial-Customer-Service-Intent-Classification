@@ -1,0 +1,21 @@
+label: official-4B
+model: Qwen/Qwen3.5-4B-Base
+model_class: Qwen3_5ForConditionalGeneration
+device: cuda:0 (bfloat16)
+prompt_mode: chat
+thinking: off
+dataset: /content/dsai4207_intent/data/EVAL_DATASET_ADDON.jsonl
+dataset_tag: EVAL_DATASET_ADDON
+total: 1050
+correct (repaired): 909
+accuracy (repaired): 86.57%
+correct (strict, no repair): 909
+accuracy (strict): 86.57%
+repaired by template fix: 0
+background (non-label): 0
+truncated: 0
+inference failures: 0
+latency mean/p50/p95 (ms): 33.9 / 33.5 / 36.9
+throughput (tok/s): 99.1
+peak VRAM (GB): 12.11
+runtime (s): 35.75
